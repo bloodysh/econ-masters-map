@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Economics Master's Map · France & Germany</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e11d48' stroke='white' stroke-width='4'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <aside id="sidebar" class="panel">
+      <header class="sidebar-header">
+        <div>
+          <h1 data-i18n="title">Economics Master's Map</h1>
+          <p class="subtitle" data-i18n="subtitle">France &amp; Germany · English-taught programmes</p>
+        </div>
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language / 언어">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="ko">한국어</button>
+          </div>
+          <button id="toggle-sidebar" class="icon-btn" data-i18n-title="collapse" title="Collapse panel" aria-label="Collapse panel">‹</button>
+        </div>
+      </header>
+
+      <div class="sidebar-body">
+        <div class="toolbar">
+          <button id="add-btn" class="btn primary" data-i18n="addUniversity">＋ Add university</button>
+          <button id="guide-btn" class="btn" data-i18n="guide">Guide</button>
+        </div>
+
+        <input id="search" type="search" data-i18n-ph="searchPlaceholder" placeholder="Search university, city, programme…" />
+
+        <div id="filters" class="chips"></div>
+
+        <ul id="uni-list"></ul>
+      </div>
+
+      <footer class="sidebar-footer">
+        <span id="save-status" data-i18n="saved">Saved in this browser</span>
+        <div class="footer-actions">
+          <button id="export-btn" class="link-btn" data-i18n="export" data-i18n-title="exportTitle">Export</button>
+          <button id="import-btn" class="link-btn" data-i18n="import" data-i18n-title="importTitle">Import</button>
+          <button id="reset-btn" class="link-btn danger" data-i18n="reset" data-i18n-title="resetTitle">Reset</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+        </div>
+      </footer>
+    </aside>
+
+    <button id="open-sidebar" class="panel open-sidebar" data-i18n="openSidebar" hidden>☰ Universities</button>
+
+    <div id="mode-banner" class="mode-banner" hidden>
+      <span id="mode-text"></span>
+      <button id="mode-cancel" class="btn small" data-i18n="cancel">Cancel</button>
+    </div>
+
+    <div id="legend" class="panel legend">
+      <span><i class="dot red"></i><span data-i18n="legendUniversity">University</span></span>
+      <span><i class="dot blue"></i><span data-i18n="legendHome">Seoul (now)</span></span>
+      <span class="hint" data-i18n="legendHint">Right-click the map to add a point</span>
+    </div>
+
+    <!-- Add / edit form -->
+    <dialog id="form-dialog">
+      <form id="uni-form" method="dialog">
+        <header class="dialog-header">
+          <h2 id="form-title">Add university</h2>
+          <button type="button" class="icon-btn" data-close data-i18n-title="close" aria-label="Close">✕</button>
+        </header>
+
+        <div class="form-grid">
+          <label class="span-2"><span data-i18n="fName">University name *</span>
+            <input name="name" required data-i18n-ph="phName" />
+          </label>
+          <label><span data-i18n="fShortName">Short label (on map)</span>
+            <input name="shortName" data-i18n-ph="phShortName" />
+          </label>
+          <label><span data-i18n="fCountry">Country *</span>
+            <input name="country" required list="country-list" placeholder="France" />
+          </label>
+          <label><span data-i18n="fCity">City</span>
+            <input name="city" placeholder="Paris" />
+          </label>
+          <label><span data-i18n="fProgram">Programme</span>
+            <input name="program" placeholder="M.Sc. Economics" />
+          </label>
+          <label><span data-i18n="fLanguage">Language</span>
+            <input name="language" placeholder="English" />
+          </label>
+          <label><span data-i18n="fDuration">Duration</span>
+            <input name="duration" placeholder="2 years" />
+          </label>
+          <label><span data-i18n="fTuition">Tuition</span>
+            <input name="tuition" placeholder="€3,950/yr" />
+          </label>
+          <label><span data-i18n="fDeadline">Deadline</span>
+            <input name="deadline" placeholder="Mar 31, 2027" />
+          </label>
+          <label><span data-i18n="fApplyVia">Apply via</span>
+            <input name="applyVia" data-i18n-ph="phApplyVia" />
+          </label>
+          <label><span data-i18n="fChance">Chance</span>
+            <select name="competitiveness"></select>
+          </label>
+          <label><span data-i18n="fStatus">Status</span>
+            <select name="status"></select>
+          </label>
+          <label class="span-2"><span data-i18n="fUrl">Official website</span>
+            <input name="url" type="url" placeholder="https://…" />
+          </label>
+          <label class="span-2"><span><span data-i18n="fRequirements">Requirements</span> <small data-i18n="fOnePerLine">(one per line)</small></span>
+            <textarea name="requirements" rows="6" placeholder="Bachelor's in economics&#10;English C1 (IELTS 7.0)&#10;GRE"></textarea>
+          </label>
+          <label class="span-2"><span data-i18n="fNotes">Notes</span>
+            <textarea name="notes" rows="3"></textarea>
+          </label>
+          <label><span data-i18n="fLat">Latitude *</span>
+            <input name="lat" type="number" step="any" min="-90" max="90" required />
+          </label>
+          <label><span data-i18n="fLng">Longitude *</span>
+            <input name="lng" type="number" step="any" min="-180" max="180" required />
+          </label>
+        </div>
+
+        <footer class="dialog-footer">
+          <button type="button" class="btn" data-close data-i18n="cancel">Cancel</button>
+          <button type="submit" class="btn primary" data-i18n="save">Save</button>
+        </footer>
+      </form>
+      <datalist id="country-list">
+        <option value="France"></option>
+        <option value="Germany"></option>
+        <option value="Netherlands"></option>
+        <option value="Belgium"></option>
+        <option value="Italy"></option>
+        <option value="Spain"></option>
+        <option value="Switzerland"></option>
+        <option value="Austria"></option>
+      </datalist>
+    </dialog>
+
+    <!-- Guide -->
+    <dialog id="guide-dialog" class="wide">
+      <header class="dialog-header">
+        <h2 class="lang-en">Application guide for a Korean applicant</h2>
+        <h2 class="lang-ko">한국인 지원자를 위한 지원 가이드</h2>
+        <button type="button" class="icon-btn" data-close data-i18n-title="close" aria-label="Close">✕</button>
+      </header>
+      <div class="guide">
+        <div class="lang-en">
+          <section>
+            <h3>🇫🇷 France</h3>
+            <ul>
+              <li><b>Études en France (Campus France Korea)</b> is mandatory for Korean residents applying to most public-university masters. 2027-28 round: <b>Dec 1, 2026 – Jan 22, 2027</b>, up to 7 programmes, 350,000 KRW admin fee, documents mailed to Campus France Seoul, then an interview.</li>
+              <li>Grandes écoles and some programmes (PSE, TSE, Sciences Po, IP Paris, ENS Lyon) use their <b>own application portal</b>. The visa still goes through Études en France afterwards.</li>
+              <li>Public university fee for non-EU students: <b>€3,950/yr</b> (some universities grant exemptions). TSE (€12,000) and Sciences Po (€20,900) are exceptions.</li>
+              <li>Scholarship to look at: <b>Eiffel Excellence</b> (nominated by the university, often in the early round).</li>
+            </ul>
+          </section>
+          <section>
+            <h3>🇩🇪 Germany</h3>
+            <ul>
+              <li>Most public universities charge <b>no tuition</b>, only a semester fee (~€150–€400). Exception: <b>Baden-Württemberg</b> (Mannheim, Heidelberg, Tübingen) charges non-EU students <b>€1,500/semester</b>.</li>
+              <li>Student visa requires proof of funds: <b>blocked account of €11,904/year</b> (€992/month, 2026 rate).</li>
+              <li>Korean citizens do <b>not</b> need an APS certificate (that applies to China, India, Vietnam).</li>
+              <li>Some universities use <b>uni-assist</b> (fee per application) – start early, processing takes weeks.</li>
+              <li>German universities convert your GPA to the German scale (1.0 best, 4.0 pass). Many require <b>2.5 or better</b>. Use the calculator below.</li>
+              <li>Scholarships: <b>DAAD</b> (incl. EPOS for development economics), Deutschlandstipendium.</li>
+            </ul>
+          </section>
+        </div>
+        <div class="lang-ko">
+          <section>
+            <h3>🇫🇷 프랑스</h3>
+            <ul>
+              <li>대부분의 국립대학 석사과정은 한국 거주자의 경우 <b>Études en France (캠퍼스 프랑스 한국)</b> 절차가 필수입니다. 2027-28학년도 접수: <b>2026년 12월 1일 – 2027년 1월 22일</b>, 최대 7개 과정 지원 가능, 행정비용 350,000원, 서류는 캠퍼스 프랑스 서울 사무소로 등기 우편 발송 후 면접.</li>
+              <li>그랑제콜 및 일부 과정(PSE, TSE, 시앙스포, IP Paris, ENS 리옹)은 <b>학교 자체 지원 포털</b>을 사용합니다. 합격 후 비자는 Études en France를 통해 진행합니다.</li>
+              <li>비EU 학생의 국립대 학비: <b>연 €3,950</b> (일부 대학은 감면). TSE(€12,000)와 시앙스포(€20,900)는 예외입니다.</li>
+              <li>추천 장학금: <b>에펠 장학금 (Eiffel Excellence)</b> – 대학이 추천하며, 주로 조기 지원 기간에 선발.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>🇩🇪 독일</h3>
+            <ul>
+              <li>대부분의 국립대학은 <b>학비가 없고</b> 학기 분담금(약 €150–€400)만 냅니다. 예외: <b>바덴뷔르템베르크주</b>(만하임, 하이델베르크, 튀빙겐)는 비EU 학생에게 <b>학기당 €1,500</b>을 부과합니다.</li>
+              <li>학생 비자에는 재정 증명이 필요합니다: <b>슈페어콘토(보증 계좌) 연 €11,904</b> (월 €992, 2026년 기준).</li>
+              <li>한국 국적자는 APS 인증서가 <b>필요 없습니다</b> (중국, 인도, 베트남 대상).</li>
+              <li>일부 대학은 <b>uni-assist</b>(지원 건당 수수료)를 이용합니다 – 처리에 몇 주가 걸리니 일찍 시작하세요.</li>
+              <li>독일 대학은 학점을 독일 성적(1.0 최고, 4.0 합격선)으로 환산합니다. 많은 곳이 <b>2.5 이상(숫자가 낮을수록 좋음)</b>을 요구합니다. 아래 계산기를 이용하세요.</li>
+              <li>장학금: <b>DAAD</b> (개발경제학 EPOS 포함), Deutschlandstipendium.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="calc">
+          <h3 class="lang-en">Korean GPA → German grade (modified Bavarian formula)</h3>
+          <h3 class="lang-ko">한국 학점 → 독일 성적 환산 (수정 바이에른 공식)</h3>
+          <div class="calc-row">
+            <label><span class="lang-en">Your GPA</span><span class="lang-ko">내 학점</span> <input id="gpa" type="number" step="0.01" value="3.8" /></label>
+            <label><span class="lang-en">Max</span><span class="lang-ko">만점</span> <input id="gpa-max" type="number" step="0.1" value="4.5" /></label>
+            <label><span class="lang-en">Min pass</span><span class="lang-ko">최저 합격 학점</span> <input id="gpa-min" type="number" step="0.1" value="1.0" /></label>
+            <output id="gpa-out"></output>
+          </div>
+          <p class="muted lang-en">German grade = 1 + 3 × (Max − GPA) / (Max − Min pass). Universities may use a slightly different minimum pass grade, so treat this as an estimate.</p>
+          <p class="muted lang-ko">독일 성적 = 1 + 3 × (만점 − 내 학점) / (만점 − 최저 합격 학점). 대학마다 최저 합격 학점을 다르게 적용할 수 있으니 참고용으로만 사용하세요.</p>
+        </section>
+
+        <section class="lang-en">
+          <h3>Tests worth preparing now</h3>
+          <ul>
+            <li><b>IELTS 7.0 / TOEFL iBT 95–100</b> unlocks almost every programme on the map.</li>
+            <li><b>GRE</b> is required by TSE, Bonn (non-European degrees), Hamburg and likely HU Berlin, and recommended by IP Paris. Aim for Quant 160+.</li>
+          </ul>
+        </section>
+        <section class="lang-ko">
+          <h3>지금 준비하면 좋은 시험</h3>
+          <ul>
+            <li><b>IELTS 7.0 / TOEFL iBT 95–100</b>이면 지도에 있는 거의 모든 프로그램에 지원할 수 있습니다.</li>
+            <li><b>GRE</b>는 TSE, 본(유럽 외 학위), 함부르크, 그리고 아마도 훔볼트 베를린에서 필수이고, IP Paris에서는 권장됩니다. Quant 160점 이상을 목표로 하세요.</li>
+          </ul>
+        </section>
+        <p class="muted" id="data-updated"></p>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
