@@ -214,19 +214,63 @@ function createIeltsModule({ t, getLang, esc, toast, getUniversities, displayNam
 
   function renderResources() {
     const lang = getLang();
-    $("#ielts-resources").innerHTML = IELTS_RESOURCES.map(
-      (r) => `<article class="resource">
+    $("#ielts-resources").innerHTML = IELTS_RESOURCES.map((r) => {
+      const builtIn = r.local && atlasAvailable;
+      return `<article class="resource">
         <div class="resource-head">
           <h4>${esc(r.title[lang])}</h4>
           <span class="badge">${esc(r.tag[lang])}</span>
         </div>
-        <p>${esc(r.desc[lang])}</p>
-        <div class="resource-links">${r.links
+        <p>${esc((builtIn ? r.descLocal : r.desc)[lang])}</p>
+        <div class="resource-links">${
+          builtIn ? `<button type="button" class="btn primary" data-open-practice>${esc(t("practiceHere"))}</button>` : ""
+        }${r.links
           .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label[lang])} ↗</a>`)
           .join("")}</div>
-      </article>`
+      </article>`;
+    }).join("");
+  }
+
+  function renderGlossary() {
+    const lang = getLang();
+    $("#practice-glossary").innerHTML = ATLAS_GLOSSARY.map(
+      (g) => `<tr><th lang="zh-CN">${esc(g.zh)}</th><td>${esc(g[lang])}</td></tr>`
     ).join("");
   }
+
+  // ───────── IELTS Atlas practice app ─────────
+  // The app folder is git-ignored (its author asks it not be hosted publicly), so it only exists in local copies.
+
+  const ATLAS_URL = "ielts-atlas/index.html";
+  const practiceView = $("#practice-view");
+  const practiceFrame = $("#practice-frame");
+  let atlasAvailable = false;
+
+  const probe = new Image();
+  probe.onload = () => {
+    atlasAvailable = true;
+    $("#practice-btn").hidden = false;
+    renderResources();
+  };
+  probe.src = "ielts-atlas/assets/images/logo.svg";
+
+  function openPractice() {
+    if (!atlasAvailable) return;
+    if ($("#ielts-dialog").open) $("#ielts-dialog").close();
+    if (!practiceFrame.getAttribute("src")) practiceFrame.src = ATLAS_URL;
+    practiceView.hidden = false;
+  }
+
+  $("#practice-btn").addEventListener("click", openPractice);
+  $("#practice-back").addEventListener("click", () => (practiceView.hidden = true));
+  $("#practice-log").addEventListener("click", () => openDialog());
+  $("#practice-guide-btn").addEventListener("click", () => {
+    renderGlossary();
+    $("#practice-guide").showModal();
+  });
+  $("#ielts-resources").addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-practice]")) openPractice();
+  });
 
   // ───────── Form ─────────
 
@@ -295,16 +339,19 @@ function createIeltsModule({ t, getLang, esc, toast, getUniversities, displayNam
     renderProgress();
     renderTargets();
     renderResources();
+    renderGlossary();
+  }
+
+  function openDialog() {
+    render();
+    $("#ielts-dialog").showModal();
+    $("#ielts-dialog").scrollTop = 0;
   }
 
   return {
     render,
     meets,
-    open() {
-      render();
-      $("#ielts-dialog").showModal();
-      $("#ielts-dialog").scrollTop = 0;
-    },
+    open: openDialog,
     exportData: () => data,
     importData(d) {
       data = sanitize(d || {});

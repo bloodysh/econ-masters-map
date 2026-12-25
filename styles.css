@@ -582,6 +582,38 @@ table.scores .overall { font-weight: 700; }
 .resource-links a { color: var(--red); font-weight: 600; font-size: 13px; text-decoration: none; }
 .resource-links a:hover { text-decoration: underline; }
 
+/* ───────── Practice app (IELTS Atlas) ───────── */
+.practice-btn { background: #111827; color: #fff; border-color: #111827; }
+.practice-btn:hover { background: #1f2937; }
+.resource-links .btn { padding: 6px 12px; font-size: 13px; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+.practice-view {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.practice-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  font-size: 14px;
+}
+.practice-hint { color: var(--muted); font-size: 12.5px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.practice-actions { display: flex; gap: 8px; }
+.practice-view iframe { flex: 1; width: 100%; border: 0; }
+
+table.glossary { width: 100%; border-collapse: collapse; margin: 6px 0 12px; }
+table.glossary th,
+table.glossary td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+table.glossary th { white-space: nowrap; font-weight: 700; width: 1%; }
+
 /* ───────── Responsive ───────── */
 @media (max-width: 720px) {
   #sidebar { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: 46vh; }
@@ -595,4 +627,7 @@ table.scores .overall { font-weight: 700; }
   .ielts-targets,
   .ielts-resources { grid-template-columns: 1fr; }
   .resource:first-child { grid-column: auto; }
+  .practice-hint,
+  .practice-bar strong,
+  #practice-newtab { display: none; }
 }
