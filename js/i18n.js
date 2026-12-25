@@ -140,13 +140,8 @@ const UI_STRINGS = {
     practiceBack: "← Back to map",
     practiceLog: "Log a score",
     practiceNewTab: "Open in new tab ↗",
-    practiceGuide: "Menu guide",
-    practiceHint: "The app's menus are in Chinese, the questions are in English.",
+    practiceHint: "Use Google Chrome. Tests open in a new window – allow pop-ups if Chrome asks.",
     practiceHere: "▶ Practise here",
-    practiceGuideTitle: "IELTS Atlas menu guide",
-    practiceGuideIntro: "The app's buttons are in Chinese. Here is what the main ones mean:",
-    practiceGuideTranslate:
-      "Want the whole app in English or Korean? Click “Open in new tab”, then right-click the page and choose “Translate to English” (or 한국어). Practice tests open in a new window: if Chrome blocks a pop-up, click the icon in the address bar and allow pop-ups for this site.",
 
     status: {
       Considering: "Considering",
@@ -299,13 +294,8 @@ const UI_STRINGS = {
     practiceBack: "← 지도로 돌아가기",
     practiceLog: "점수 기록",
     practiceNewTab: "새 탭에서 열기 ↗",
-    practiceGuide: "메뉴 안내",
-    practiceHint: "앱 메뉴는 중국어, 문제는 영어로 되어 있습니다.",
+    practiceHint: "Google Chrome을 사용하세요. 문제는 새 창에서 열립니다 – Chrome이 묻으면 팝업을 허용하세요.",
     practiceHere: "▶ 여기서 연습하기",
-    practiceGuideTitle: "IELTS Atlas 메뉴 안내",
-    practiceGuideIntro: "앱의 버튼은 중국어로 되어 있습니다. 주요 버튼의 뜻은 다음과 같습니다:",
-    practiceGuideTranslate:
-      "앱 전체를 한국어로 보고 싶다면 “새 탭에서 열기”를 누른 뒤, 페이지에서 마우스 오른쪽 버튼을 눌러 “한국어로 번역”을 선택하세요. 연습 문제는 새 창에서 열립니다. Chrome이 팝업을 차단하면 주소창의 아이콘을 눌러 이 사이트의 팝업을 허용하세요.",
 
     status: {
       Considering: "검토 중",
@@ -338,33 +328,12 @@ const UI_STRINGS = {
   },
 };
 
-const ATLAS_GLOSSARY = [
-  { zh: "我已了解", en: "I understand (first-visit notice: free software, please don't resell it)", ko: "확인했습니다 (첫 방문 안내: 무료 소프트웨어, 재판매 금지)" },
-  { zh: "总览", en: "Overview – start here", ko: "개요 – 여기서 시작" },
-  { zh: "随机练习", en: "Random practice – one random reading passage", ko: "랜덤 연습 – 무작위 읽기 지문 하나" },
-  { zh: "套题模式", en: "Test-set mode – Passage 1, 2 and 3 in a row, like the real Reading paper", ko: "세트 모드 – 실제 시험처럼 지문 1·2·3을 연속으로" },
-  { zh: "无尽模式", en: "Endless mode – passages keep coming", ko: "무한 모드 – 지문이 계속 이어짐" },
-  { zh: "题库浏览 / 浏览题库", en: "Question bank – choose a passage yourself", ko: "문제 은행 – 지문 직접 선택" },
-  { zh: "高频 / 次高频", en: "Frequently tested / less frequently tested topics", ko: "자주 출제 / 비교적 덜 출제되는 주제" },
-  { zh: "阅读 / 听力", en: "Reading / Listening (listening audio is not included in the free package)", ko: "읽기 / 듣기 (무료 버전에는 듣기 음성이 포함되지 않음)" },
-  { zh: "开始练习", en: "Start practice", ko: "연습 시작" },
-  { zh: "提交 / 交卷", en: "Submit answers", ko: "답안 제출" },
-  { zh: "答案 / 解析", en: "Answers / explanations", ko: "정답 / 해설" },
-  { zh: "正确率 / 用时", en: "Accuracy / time spent", ko: "정답률 / 소요 시간" },
-  { zh: "练习记录", en: "Practice history – past scores", ko: "연습 기록 – 지난 점수" },
-  { zh: "错题", en: "Mistakes to review", ko: "오답 복습" },
-  { zh: "单词 / 词汇", en: "Vocabulary trainer", ko: "단어 학습" },
-  { zh: "更多", en: "More – vocabulary, reading notebook, bookshelf", ko: "더보기 – 단어, 읽기 노트, 책장" },
-  { zh: "设置", en: "Settings", ko: "설정" },
-  { zh: "备份 / 导出 / 导入", en: "Backup / export / import your practice data", ko: "연습 데이터 백업 / 내보내기 / 가져오기" },
-];
-
 const IELTS_RESOURCES = [
   {
     local: true,
     descLocal: {
-      en: "Free open-source app built into this site: a large reading bank, timed test sets, explanations, mistake review and a vocabulary trainer. Your practice history is saved in this browser.",
-      ko: "이 사이트에 내장된 무료 오픈소스 앱입니다. 방대한 읽기 문제, 시간 제한 세트, 해설, 오답 복습, 단어 학습 기능이 있으며 연습 기록은 이 브라우저에 저장됩니다.",
+      en: "Free open-source app built into this site, with an English interface: a large reading bank, timed test sets, explanations, mistake review and a vocabulary trainer. Your practice history is saved in this browser.",
+      ko: "이 사이트에 내장된 무료 오픈소스 앱으로, 영어 화면으로 사용할 수 있습니다. 방대한 읽기 문제, 시간 제한 세트, 해설, 오답 복습, 단어 학습 기능이 있으며 연습 기록은 이 브라우저에 저장됩니다.",
     },
     title: { en: "IELTS Atlas – reading & listening practice app", ko: "IELTS Atlas – 읽기·듣기 연습 앱" },
     tag: { en: "Reading · Listening · runs on your computer", ko: "읽기 · 듣기 · 내 컴퓨터에서 실행" },

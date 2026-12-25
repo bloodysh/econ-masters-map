@@ -609,11 +609,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .practice-actions { display: flex; gap: 8px; }
 .practice-view iframe { flex: 1; width: 100%; border: 0; }
 
-table.glossary { width: 100%; border-collapse: collapse; margin: 6px 0 12px; }
-table.glossary th,
-table.glossary td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
-table.glossary th { white-space: nowrap; font-weight: 700; width: 1%; }
-
 /* ───────── Responsive ───────── */
 @media (max-width: 720px) {
   #sidebar { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: 46vh; }

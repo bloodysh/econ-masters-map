@@ -231,13 +231,6 @@ function createIeltsModule({ t, getLang, esc, toast, getUniversities, displayNam
     }).join("");
   }
 
-  function renderGlossary() {
-    const lang = getLang();
-    $("#practice-glossary").innerHTML = ATLAS_GLOSSARY.map(
-      (g) => `<tr><th lang="zh-CN">${esc(g.zh)}</th><td>${esc(g[lang])}</td></tr>`
-    ).join("");
-  }
-
   // ───────── IELTS Atlas practice app ─────────
   // The app folder is git-ignored (its author asks it not be hosted publicly), so it only exists in local copies.
 
@@ -264,10 +257,6 @@ function createIeltsModule({ t, getLang, esc, toast, getUniversities, displayNam
   $("#practice-btn").addEventListener("click", openPractice);
   $("#practice-back").addEventListener("click", () => (practiceView.hidden = true));
   $("#practice-log").addEventListener("click", () => openDialog());
-  $("#practice-guide-btn").addEventListener("click", () => {
-    renderGlossary();
-    $("#practice-guide").showModal();
-  });
   $("#ielts-resources").addEventListener("click", (e) => {
     if (e.target.closest("[data-open-practice]")) openPractice();
   });
@@ -339,7 +328,6 @@ function createIeltsModule({ t, getLang, esc, toast, getUniversities, displayNam
     renderProgress();
     renderTargets();
     renderResources();
-    renderGlossary();
   }
 
   function openDialog() {
