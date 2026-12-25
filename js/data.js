@@ -5,6 +5,31 @@
 
 const DATA_UPDATED = "December 2026 (for autumn 2027 intake)";
 
+// Minimum overall IELTS Academic band per programme. Where only a CEFR level is published,
+// B2 ≈ 6.0 and C1 ≈ 7.0 is used. Hamburg accepts the GRE instead of an English test.
+const DEFAULT_IELTS = {
+  pse: 7.0,
+  tse: 7.0,
+  sciencespo: 7.0,
+  ipparis: 6.0,
+  "paris1-qem": 6.0,
+  amse: 6.0,
+  enslyon: 7.0,
+  stetienne: 6.0,
+  strasbourg: 6.0,
+  bonn: 7.0,
+  mannheim: 6.0,
+  lmu: 6.5,
+  "hu-berlin": 7.0,
+  frankfurt: 7.0,
+  cologne: 5.5,
+  goettingen: 7.0,
+  hamburg: null,
+  kiel: 6.5,
+  heidelberg: 6.5,
+  tuebingen: 6.5,
+};
+
 const DEFAULT_UNIVERSITIES = [
   // ───────────────────────────── FRANCE ─────────────────────────────
   {

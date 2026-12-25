@@ -74,6 +74,8 @@
     const reqs = (u.requirements || []).map((r) =>
       typeof r === "string" ? { text: r, done: false } : { text: String(r.text || ""), done: !!r.done }
     );
+    const rawIelts = "ielts" in u ? u.ielts : DEFAULT_IELTS[u.id];
+    const ielts = rawIelts === null || rawIelts === undefined || rawIelts === "" ? null : Number(rawIelts);
     return {
       id: u.id || uid(),
       name: u.name || "Untitled university",
@@ -88,6 +90,7 @@
       tuition: u.tuition || "",
       deadline: u.deadline || "",
       applyVia: u.applyVia || "",
+      ielts: Number.isFinite(ielts) ? ielts : null,
       competitiveness: CHANCES.includes(u.competitiveness) ? u.competitiveness : "Target",
       status: STATUSES.includes(u.status) ? u.status : "Considering",
       url: u.url || "",
@@ -134,9 +137,23 @@
     save();
     renderList();
     updateSource();
+    ielts.render();
   }
 
   const byId = (id) => state.universities.find((u) => u.id === id);
+
+  const ielts = createIeltsModule({
+    t,
+    getLang: () => lang,
+    esc,
+    toast: (msg) => toast(msg),
+    getUniversities: () => state.universities,
+    displayName: (u) => displayName(u),
+    onChange: () => {
+      const selected = state.selectedId && byId(state.selectedId);
+      if (selected) refreshPopup(selected);
+    },
+  });
 
   // ───────────────────────── Map ─────────────────────────
 
@@ -401,6 +418,7 @@
       [t("tuition"), loc(u, "tuition")],
       [t("deadline"), loc(u, "deadline")],
       [t("applyVia"), loc(u, "applyVia")],
+      [t("ieltsFact"), u.ielts != null ? `${u.ielts.toFixed(1)}+${ielts.meets(u.ielts) ? " ✓" : ""}` : ""],
     ].filter(([, v]) => v);
 
     const root = document.createElement("div");
@@ -520,6 +538,7 @@
       form.elements[key].value = values[key] || "";
     }
     form.elements.requirements.value = u ? u.requirements.map((r) => r.text).join("\n") : "";
+    form.elements.ielts.value = u && u.ielts != null ? u.ielts : "";
 
     const lat = lngLat ? lngLat.lat : u ? u.lat : map.getCenter().lat;
     const lng = lngLat ? lngLat.lng : u ? u.lng : map.getCenter().lng;
@@ -550,6 +569,7 @@
       tuition: f.tuition.value.trim(),
       deadline: f.deadline.value.trim(),
       applyVia: f.applyVia.value.trim(),
+      ielts: f.ielts.value === "" ? null : parseFloat(f.ielts.value),
       competitiveness: f.competitiveness.value,
       status: f.status.value,
       url: f.url.value.trim(),
@@ -691,6 +711,8 @@
 
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
 
+  $("#ielts-btn").addEventListener("click", () => ielts.open());
+
   $("#guide-btn").addEventListener("click", () => {
     updateGpa();
     $("#guide-dialog").showModal();
@@ -707,7 +729,13 @@
 
   $("#export-btn").addEventListener("click", () => {
     const blob = new Blob(
-      [JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), universities: state.universities }, null, 2)],
+      [
+        JSON.stringify(
+          { version: 1, exportedAt: new Date().toISOString(), universities: state.universities, ielts: ielts.exportData() },
+          null,
+          2
+        ),
+      ],
       { type: "application/json" }
     );
     const a = document.createElement("a");
@@ -730,6 +758,7 @@
       closePopup();
       state.universities = list.map(normalize).filter((u) => Number.isFinite(u.lat) && Number.isFinite(u.lng));
       state.filter = "All";
+      if (!Array.isArray(data) && data.ielts) ielts.importData(data.ielts);
       commit();
       toast(t("toastImported", { count: state.universities.length }));
     } catch (err) {
@@ -800,6 +829,7 @@
     updateSource();
     updateGpa();
     applyMapLanguage();
+    ielts.render();
     const selected = state.selectedId && byId(state.selectedId);
     if (selected) refreshPopup(selected);
   }

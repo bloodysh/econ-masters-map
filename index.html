@@ -29,6 +29,7 @@
       <div class="sidebar-body">
         <div class="toolbar">
           <button id="add-btn" class="btn primary" data-i18n="addUniversity">＋ Add university</button>
+          <button id="ielts-btn" class="btn" data-i18n="ielts">IELTS</button>
           <button id="guide-btn" class="btn" data-i18n="guide">Guide</button>
         </div>
 
@@ -101,6 +102,9 @@
           </label>
           <label><span data-i18n="fApplyVia">Apply via</span>
             <input name="applyVia" data-i18n-ph="phApplyVia" />
+          </label>
+          <label><span data-i18n="fIelts">Min. IELTS (overall)</span>
+            <input name="ielts" type="number" step="0.5" min="0" max="9" placeholder="6.5" />
           </label>
           <label><span data-i18n="fChance">Chance</span>
             <select name="competitiveness"></select>
@@ -226,11 +230,53 @@
       </div>
     </dialog>
 
+    <!-- IELTS preparation -->
+    <dialog id="ielts-dialog" class="wide">
+      <header class="dialog-header">
+        <h2 data-i18n="ieltsTitle">IELTS preparation</h2>
+        <button type="button" class="icon-btn" data-close data-i18n-title="close" aria-label="Close">✕</button>
+      </header>
+      <div class="ielts">
+        <div id="ielts-cards" class="ielts-cards"></div>
+
+        <section>
+          <h3 data-i18n="ieltsLogTitle">Log a score</h3>
+          <form id="ielts-form" class="ielts-form">
+            <label><span data-i18n="ieltsDate">Date</span><input name="date" type="date" required /></label>
+            <label><span data-i18n="ieltsType">Type</span><select name="type"></select></label>
+            <label><span data-i18n="listening">Listening</span><select name="l" class="band"></select></label>
+            <label><span data-i18n="reading">Reading</span><select name="r" class="band"></select></label>
+            <label><span data-i18n="writing">Writing</span><select name="w" class="band"></select></label>
+            <label><span data-i18n="speaking">Speaking</span><select name="s" class="band"></select></label>
+            <div class="overall-preview"><span data-i18n="ieltsOverall">Overall</span><output id="ielts-overall">–</output></div>
+            <button type="submit" class="btn primary" data-i18n="ieltsAdd">Add score</button>
+          </form>
+        </section>
+
+        <section>
+          <h3 data-i18n="ieltsHistory">Progress</h3>
+          <div id="ielts-progress"></div>
+        </section>
+
+        <section>
+          <h3 data-i18n="ieltsTargets">What each university needs</h3>
+          <p class="muted" data-i18n="ieltsTargetsNote"></p>
+          <div id="ielts-targets" class="ielts-targets"></div>
+        </section>
+
+        <section>
+          <h3 data-i18n="ieltsResources">Practice resources</h3>
+          <div id="ielts-resources" class="ielts-resources"></div>
+        </section>
+      </div>
+    </dialog>
+
     <div id="toast" class="toast" hidden></div>
 
     <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
     <script src="js/data.js"></script>
     <script src="js/i18n.js"></script>
+    <script src="js/ielts.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>
