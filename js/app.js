@@ -155,6 +155,8 @@
     },
   });
 
+  const toefl = createToeflModule({ t, getLang: () => lang, esc, toast: (msg) => toast(msg) });
+
   // ───────────────────────── Map ─────────────────────────
 
   const map = new maplibregl.Map({
@@ -712,6 +714,7 @@
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
 
   $("#ielts-btn").addEventListener("click", () => ielts.open());
+  $("#toefl-btn").addEventListener("click", () => toefl.open());
 
   $("#guide-btn").addEventListener("click", () => {
     updateGpa();
@@ -731,7 +734,13 @@
     const blob = new Blob(
       [
         JSON.stringify(
-          { version: 1, exportedAt: new Date().toISOString(), universities: state.universities, ielts: ielts.exportData() },
+          {
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            universities: state.universities,
+            ielts: ielts.exportData(),
+            toefl: toefl.exportData(),
+          },
           null,
           2
         ),
@@ -759,6 +768,7 @@
       state.universities = list.map(normalize).filter((u) => Number.isFinite(u.lat) && Number.isFinite(u.lng));
       state.filter = "All";
       if (!Array.isArray(data) && data.ielts) ielts.importData(data.ielts);
+      if (!Array.isArray(data) && data.toefl) toefl.importData(data.toefl);
       commit();
       toast(t("toastImported", { count: state.universities.length }));
     } catch (err) {
@@ -830,6 +840,7 @@
     updateGpa();
     applyMapLanguage();
     ielts.render();
+    toefl.render();
     const selected = state.selectedId && byId(state.selectedId);
     if (selected) refreshPopup(selected);
   }

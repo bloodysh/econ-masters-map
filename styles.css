@@ -609,6 +609,149 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .practice-actions { display: flex; gap: 8px; }
 .practice-view iframe { flex: 1; width: 100%; border: 0; }
 
+/* ───────── TOEFL ───────── */
+dialog#toefl-dialog { width: min(880px, calc(100vw - 24px)); }
+.toefl h3:first-child { margin-top: 8px; }
+.toefl-test-card,
+.toefl-missing { border: 1px solid #fecdd3; background: #fff1f2; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.toefl-test-card h4 { margin: 0; font-size: 15px; }
+.toefl-test-card p,
+.toefl-missing p { margin: 0; color: #334155; font-size: 13px; line-height: 1.45; }
+.toefl-sections { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.toefl-section-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.toefl-section-btn:hover { border-color: var(--red); box-shadow: 0 2px 10px rgba(225, 29, 72, 0.12); }
+.toefl-section-btn .ts-icon { font-size: 20px; }
+.toefl-section-btn strong { font-size: 14px; }
+.toefl-section-btn small { font-size: 11.5px; color: var(--muted); }
+.toefl-section-btn .ts-last { color: var(--red); font-weight: 600; }
+.toefl-resources .resource:first-child { grid-column: auto; background: #fff; border-color: var(--line); }
+
+body.toefl-open { overflow: hidden; }
+.toefl-view { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: #f8fafc; }
+.toefl-view .practice-bar strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toefl-progress { color: var(--muted); font-size: 13px; }
+.toefl-timer { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 70px; text-align: right; }
+.toefl-timer.warn { color: var(--red); }
+.toefl-stage { flex: 1; overflow-y: auto; padding: 22px 18px 40px; font-size: 15px; line-height: 1.6; }
+.toefl-nav { display: flex; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--line); background: #fff; }
+.toefl-nav .btn { min-width: 110px; justify-content: center; }
+.toefl-nav #toefl-next { margin-left: auto; }
+
+.t-single { max-width: 760px; margin: 0 auto; }
+.t-split { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: start; }
+.t-reading .t-passage { position: sticky; top: 0; max-height: calc(100vh - 160px); overflow-y: auto; }
+.toefl-stage h3 { margin: 0 0 12px; font-size: 16px; }
+.t-context { font-weight: 600; margin: 0 0 12px; }
+
+.t-doc { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px 20px; font-size: 14.5px; }
+.t-doc p { margin: 0 0 10px; }
+.t-doc h4 { margin: 0 0 6px; text-align: center; font-size: 16px; }
+.t-notice { border: 3px double #475569; text-align: left; }
+.t-notice .t-sub { text-align: center; font-weight: 700; }
+.t-post { border-radius: 18px; border: 8px solid #1f2937; }
+.t-post-author { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 8px; }
+.t-avatar { width: 24px; height: 24px; border-radius: 50%; background: #fdba74; }
+.t-post-actions { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 6px; color: var(--muted); font-size: 13px; }
+.t-email { padding: 0; overflow: hidden; border: 6px solid #0f766e; }
+.t-email-head { background: #f1f5f9; padding: 8px 14px; font-size: 13.5px; }
+.t-email-head div { display: flex; gap: 8px; padding: 2px 0; }
+.t-email-head span { min-width: 64px; color: var(--muted); }
+.t-email-body { padding: 12px 16px 4px; }
+.t-academic { text-align: justify; }
+
+.t-questions { display: flex; flex-direction: column; gap: 14px; }
+.tq { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 12px 14px; margin: 0; }
+.tq legend { font-weight: 700; padding: 0 4px; display: flex; gap: 8px; align-items: baseline; }
+.tq-num { background: var(--ink); color: #fff; border-radius: 6px; padding: 0 7px; font-size: 12.5px; }
+.tq-opt { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+.tq-opt:hover { background: var(--soft); }
+.tq-opt input { margin-top: 6px; accent-color: var(--red); }
+.tq-letter { font-weight: 700; color: var(--muted); }
+.tq-opt:has(input:checked) { background: #fff1f2; }
+
+.t-words { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; line-height: 2.3; font-size: 16px; }
+.tw-blank {
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.15em;
+  padding: 0 2px;
+  margin: 0 1px;
+  border: 0;
+  border-bottom: 2px solid #94a3b8;
+  background: #f1f5f9;
+  border-radius: 4px 4px 0 0;
+  color: var(--red-dark);
+}
+.tw-blank:focus { outline: none; border-bottom-color: var(--red); background: #fff1f2; }
+
+.t-audio { display: flex; align-items: center; gap: 12px; margin: 6px 0 16px; flex-wrap: wrap; }
+.t-transcript { background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
+.t-transcript p { margin: 4px 0; }
+
+.tb-sentence { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-height: 64px; font-size: 16px; }
+.tb-slot { min-width: 78px; height: 36px; border: 0; border-bottom: 2px solid #94a3b8; background: #f8fafc; border-radius: 6px 6px 0 0; font: inherit; cursor: pointer; padding: 0 10px; }
+.tb-slot.filled { background: #fee2e2; border-bottom-color: var(--red); color: var(--ink); font-weight: 600; }
+.tb-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; min-height: 40px; }
+.tb-chip { border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+.tb-chip:hover { border-color: var(--red); }
+
+.t-task { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; font-size: 14.5px; }
+.t-task p { margin: 0 0 10px; }
+.t-task ul { margin: 0 0 10px; padding-left: 20px; }
+.t-post-q,
+.t-post-a { border-left: 3px solid var(--red); padding: 4px 12px; margin: 10px 0; background: var(--soft); border-radius: 0 8px 8px 0; }
+.t-post-a { border-left-color: #94a3b8; margin-left: 18px; }
+.t-post-q p,
+.t-post-a p { margin: 2px 0 0; }
+.t-mail { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; }
+.t-mail-head { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+.t-mail-head span { color: var(--muted); margin-right: 8px; }
+.t-mail textarea { min-height: 360px; resize: vertical; font: inherit; font-size: 15px; line-height: 1.55; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; }
+.t-mail textarea:focus { outline: 2px solid #fecdd3; border-color: var(--red); }
+.t-mail textarea[readonly] { background: #f1f5f9; }
+.t-wc { text-align: right; color: var(--muted); font-size: 13px; }
+
+.t-rec { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; flex-wrap: wrap; }
+.t-rec .recording { background: #111827; border-color: #111827; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: 0.7; } }
+.t-playback { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.t-playback audio,
+.t-rec-review audio { width: 100%; max-width: 420px; }
+.t-reveal summary { cursor: pointer; color: var(--red); font-weight: 600; font-size: 14px; }
+.t-break { text-align: center; padding-top: 60px; }
+
+.t-results h2 { margin: 0 0 12px; }
+.t-score { display: flex; flex-direction: column; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; }
+.t-score-big { font-size: 34px; font-weight: 800; color: var(--red); letter-spacing: -0.02em; }
+.t-score-pct { font-weight: 600; }
+.t-result-block { margin-top: 22px; }
+.t-review td { vertical-align: top; font-size: 13px; }
+.t-review tr.ok td:last-child { color: #16a34a; font-weight: 700; }
+.t-review tr.bad td:last-child { color: var(--red); font-weight: 700; }
+.t-review tr.bad td:nth-child(4) { color: #166534; }
+.t-written { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14.5px; }
+.t-checklist { list-style: none; padding: 0; margin: 4px 0 10px; font-size: 14px; }
+.t-checklist input { accent-color: var(--red); margin-right: 6px; }
+.t-rec-review { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 14px; }
+.t-rec-review p { margin: 2px 0 6px; }
+.t-transcript-item { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin-bottom: 6px; font-size: 14px; }
+.t-transcript-item summary { cursor: pointer; font-weight: 600; }
+.t-transcript-item p { margin: 6px 0; }
+.t-result-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+
 /* ───────── Responsive ───────── */
 @media (max-width: 720px) {
   #sidebar { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: 46vh; }
@@ -623,6 +766,11 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
   .ielts-resources { grid-template-columns: 1fr; }
   .resource:first-child { grid-column: auto; }
   .practice-hint,
-  .practice-bar strong,
+  #practice-view .practice-bar strong,
   #practice-newtab { display: none; }
+  .toefl-sections { grid-template-columns: 1fr 1fr; }
+  .t-split { grid-template-columns: 1fr; }
+  .t-mail,
+  .t-reading .t-passage { position: static; max-height: none; }
+  .toefl-progress { display: none; }
 }

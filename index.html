@@ -30,6 +30,7 @@
         <div class="toolbar">
           <button id="add-btn" class="btn primary" data-i18n="addUniversity">＋ Add university</button>
           <button id="ielts-btn" class="btn" data-i18n="ielts">IELTS</button>
+          <button id="toefl-btn" class="btn" data-i18n="toefl">TOEFL</button>
           <button id="guide-btn" class="btn" data-i18n="guide">Guide</button>
           <button id="practice-btn" class="btn practice-btn" data-i18n="practice" hidden>▶ Practice</button>
         </div>
@@ -272,6 +273,43 @@
       </div>
     </dialog>
 
+    <!-- TOEFL preparation -->
+    <dialog id="toefl-dialog" class="wide">
+      <header class="dialog-header">
+        <h2 data-i18n="toeflTitle">TOEFL preparation</h2>
+        <button type="button" class="icon-btn" data-close data-i18n-title="close" aria-label="Close">✕</button>
+      </header>
+      <div class="ielts toefl">
+        <section>
+          <h3 data-i18n="toeflTestTitle">Practice test</h3>
+          <div id="toefl-test"></div>
+        </section>
+        <section>
+          <h3 data-i18n="toeflResults">Your results</h3>
+          <div id="toefl-history"></div>
+        </section>
+        <section>
+          <h3 data-i18n="toeflResources">Official ETS resources</h3>
+          <div id="toefl-resources" class="ielts-resources toefl-resources"></div>
+        </section>
+      </div>
+    </dialog>
+
+    <!-- TOEFL test player (the test content only exists in local copies, see .gitignore) -->
+    <section id="toefl-view" class="toefl-view" hidden>
+      <header class="practice-bar">
+        <button type="button" id="toefl-exit" class="btn" data-i18n="toeflExit">✕ Exit test</button>
+        <strong id="toefl-title"></strong>
+        <span id="toefl-progress" class="toefl-progress"></span>
+        <span id="toefl-timer" class="toefl-timer"></span>
+      </header>
+      <main id="toefl-stage" class="toefl-stage"></main>
+      <footer class="toefl-nav">
+        <button type="button" id="toefl-back" class="btn"></button>
+        <button type="button" id="toefl-next" class="btn primary"></button>
+      </footer>
+    </section>
+
     <!-- IELTS Atlas practice app (only present in local copies, see .gitignore) -->
     <section id="practice-view" class="practice-view" hidden>
       <header class="practice-bar">
@@ -292,6 +330,7 @@
     <script src="js/data.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ielts.js"></script>
+    <script src="js/toefl.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>

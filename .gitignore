@@ -1,3 +1,5 @@
 .DS_Store
 # IELTS Atlas runs locally only: its author asks it not be hosted publicly
 ielts-atlas/
+# ETS TOEFL practice test content is copyrighted, so it stays in local copies only
+toefl-tests/
