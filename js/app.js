@@ -62,7 +62,6 @@
   const state = {
     universities: [],
     selectedId: null,
-    filter: "All",
     search: "",
     mode: null, // null | "add" | "move"
     moveId: null,
@@ -182,7 +181,7 @@
   function toGeoJSON() {
     return {
       type: "FeatureCollection",
-      features: visibleUniversities().map((u) => ({
+      features: state.universities.map((u) => ({
         type: "Feature",
         geometry: { type: "Point", coordinates: [u.lng, u.lat] },
         properties: { id: u.id, label: displayShort(u) },
@@ -387,15 +386,12 @@
       if (state.selectedId === id) select(null);
     });
 
-    const li = document.querySelector(`.uni-item[data-id="${CSS.escape(id)}"]`);
-    if (li) li.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
-  // Places the selected point low and right of the sidebar so the popup opens above it, fully visible.
+  // Places the selected point low on the map so the popup opens above it, fully visible.
   function popupOffset() {
     const desktop = window.innerWidth > 720;
-    const sidebarOpen = !$("#sidebar").classList.contains("collapsed");
-    const x = desktop && sidebarOpen ? 190 : 0;
+    const x = 0;
     const y = desktop ? Math.min(230, window.innerHeight * 0.26) : Math.min(120, window.innerHeight * 0.12);
     return [x, y];
   }
@@ -530,7 +526,7 @@
     form.reset();
 
     const values = u || {
-      country: state.filter !== "All" ? state.filter : "",
+      country: "",
       competitiveness: "Target",
       status: "Considering",
       language: "English",
@@ -591,8 +587,6 @@
     if (existing) Object.assign(existing, data);
     else state.universities.push(data);
 
-    if (state.filter !== "All" && state.filter !== data.country) state.filter = "All";
-
     formDialog.close();
     commit();
     openPopup(data.id, { fly: !existing });
@@ -610,94 +604,105 @@
     toast(t("toastRemoved", { name: displayShort(u) }));
   }
 
-  // ───────────────────────── Sidebar list ─────────────────────────
+  // ───────────────────────── Navbar search ─────────────────────────
 
-  function visibleUniversities() {
+  const searchBox = $("#search");
+  const results = $("#search-results");
+  let activeResult = -1;
+
+  function matches() {
     const q = state.search.trim().toLowerCase();
-    return state.universities.filter((u) => {
-      if (state.filter !== "All" && u.country !== state.filter) return false;
-      if (!q) return true;
-      return [
-        u.name, u.shortName, u.city, u.program, u.country, u.notes,
-        displayName(u), displayShort(u), loc(u, "city"), loc(u, "program"), countryLabel(u.country),
-      ].some((v) => String(v || "").toLowerCase().includes(q));
-    });
-  }
-
-  function renderFilters() {
-    const counts = {};
-    state.universities.forEach((u) => (counts[u.country] = (counts[u.country] || 0) + 1));
-    const countries = Object.keys(counts).sort((a, b) => {
-      const order = ["France", "Germany"];
-      const ia = order.indexOf(a), ib = order.indexOf(b);
-      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      return a.localeCompare(b);
-    });
-    if (state.filter !== "All" && !counts[state.filter]) state.filter = "All";
-
-    const chips = [["All", state.universities.length], ...countries.map((c) => [c, counts[c]])];
-    $("#filters").innerHTML = chips
-      .map(
-        ([c, n]) =>
-          `<button class="chip ${state.filter === c ? "active" : ""}" data-country="${esc(c)}">${
-            c === "All" ? esc(t("all")) : `${flag(c)} ${esc(countryLabel(c))}`
-          } · ${n}</button>`
+    if (!q) return [];
+    return state.universities
+      .filter((u) =>
+        [
+          u.name, u.shortName, u.city, u.program, u.country, u.notes,
+          displayName(u), displayShort(u), loc(u, "city"), loc(u, "program"), countryLabel(u.country),
+        ].some((v) => String(v || "").toLowerCase().includes(q))
       )
-      .join("");
-    return countries;
+      .map((u) => ({ u, inName: [u.name, u.shortName, displayName(u)].some((v) => String(v || "").toLowerCase().includes(q)) }))
+      .sort((a, b) => b.inName - a.inName || displayName(a.u).localeCompare(displayName(b.u)))
+      .map((x) => x.u)
+      .slice(0, 8);
   }
 
   function renderList() {
-    const countries = renderFilters();
-    const list = visibleUniversities();
-    const ul = $("#uni-list");
-    if (!list.length) {
-      ul.innerHTML = `<li class="empty">${esc(state.universities.length ? t("noMatch") : t("noUniversities"))}</li>`;
+    if (!state.search.trim() || document.activeElement !== searchBox) {
+      results.hidden = true;
       return;
     }
-    const order = { Reach: 0, Target: 1, Safer: 2 };
-    let html = "";
-    for (const c of countries) {
-      const items = list
-        .filter((u) => u.country === c)
-        .sort((a, b) => order[a.competitiveness] - order[b.competitiveness] || displayName(a).localeCompare(displayName(b)));
-      if (!items.length) continue;
-      html += `<li class="group-title">${flag(c)} ${esc(countryLabel(c))} · ${items.length}</li>`;
-      html += items
-        .map(
-          (u) => `
-        <li class="uni-item ${u.id === state.selectedId ? "selected" : ""}" data-id="${esc(u.id)}">
-          <span class="pin"></span>
-          <div class="meta">
-            <div class="name">${esc(displayName(u))}</div>
-            <div class="sub">${esc([loc(u, "city"), loc(u, "program")].filter(Boolean).join(" · "))}</div>
-            <div class="tags">
-              <span class="badge ${slug(u.competitiveness)}">${esc(chanceLabel(u.competitiveness))}</span>
-              <span class="badge status-${slug(u.status)}">${esc(statusLabel(u.status))}</span>
-            </div>
-          </div>
-        </li>`
-        )
-        .join("");
-    }
-    ul.innerHTML = html;
+    const list = matches();
+    activeResult = Math.min(activeResult, list.length - 1);
+    results.innerHTML = list.length
+      ? list
+          .map(
+            (u, i) => `<li class="result ${i === activeResult ? "active" : ""}" data-id="${esc(u.id)}">
+              <span class="pin"></span>
+              <span class="meta">
+                <span class="name">${esc(displayName(u))}</span>
+                <span class="sub">${flag(u.country)} ${esc([loc(u, "city"), loc(u, "program")].filter(Boolean).join(" · "))}</span>
+              </span>
+            </li>`
+          )
+          .join("")
+      : `<li class="empty">${esc(t("noMatch"))}</li>`;
+    results.hidden = false;
   }
 
-  $("#uni-list").addEventListener("click", (e) => {
-    const li = e.target.closest(".uni-item");
-    if (li) openPopup(li.dataset.id, { fly: true });
-  });
-  $("#filters").addEventListener("click", (e) => {
-    const chip = e.target.closest(".chip");
-    if (!chip) return;
-    state.filter = chip.dataset.country;
-    renderList();
-    updateSource();
-  });
-  $("#search").addEventListener("input", (e) => {
+  function pickResult(id) {
+    state.search = "";
+    searchBox.value = "";
+    searchBox.blur();
+    results.hidden = true;
+    openPopup(id, { fly: true });
+  }
+
+  searchBox.addEventListener("input", (e) => {
     state.search = e.target.value;
+    activeResult = 0;
     renderList();
-    updateSource();
+  });
+  searchBox.addEventListener("focus", renderList);
+  searchBox.addEventListener("blur", () => setTimeout(renderList, 150));
+  searchBox.addEventListener("keydown", (e) => {
+    const list = matches();
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      activeResult = (activeResult + (e.key === "ArrowDown" ? 1 : -1) + list.length) % Math.max(list.length, 1);
+      renderList();
+    } else if (e.key === "Enter" && list[activeResult]) {
+      pickResult(list[activeResult].id);
+    } else if (e.key === "Escape") {
+      searchBox.blur();
+    }
+  });
+  results.addEventListener("mousedown", (e) => {
+    const li = e.target.closest(".result");
+    if (li) {
+      e.preventDefault();
+      pickResult(li.dataset.id);
+    }
+  });
+
+  // ───────────────────────── More menu ─────────────────────────
+
+  const menu = $("#menu");
+  $("#menu-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    menu.hidden = !menu.hidden;
+    $("#menu-btn").setAttribute("aria-expanded", String(!menu.hidden));
+  });
+  document.addEventListener("click", (e) => {
+    if (!menu.hidden && !e.target.closest(".nav-menu")) menu.hidden = true;
+  });
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest(".menu-item")) menu.hidden = true;
+  });
+
+  $("#brand").addEventListener("click", (e) => {
+    e.preventDefault();
+    closePopup();
+    map.flyTo({ ...EUROPE_VIEW, essential: true });
   });
 
   // ───────────────────────── Toolbar actions ─────────────────────────
@@ -719,15 +724,6 @@
   $("#guide-btn").addEventListener("click", () => {
     updateGpa();
     $("#guide-dialog").showModal();
-  });
-
-  $("#toggle-sidebar").addEventListener("click", () => {
-    $("#sidebar").classList.add("collapsed");
-    $("#open-sidebar").hidden = false;
-  });
-  $("#open-sidebar").addEventListener("click", () => {
-    $("#sidebar").classList.remove("collapsed");
-    $("#open-sidebar").hidden = true;
   });
 
   $("#export-btn").addEventListener("click", () => {
@@ -766,7 +762,6 @@
       if (!confirm(t("confirmImport", { count: list.length }))) return;
       closePopup();
       state.universities = list.map(normalize).filter((u) => Number.isFinite(u.lat) && Number.isFinite(u.lng));
-      state.filter = "All";
       if (!Array.isArray(data) && data.ielts) ielts.importData(data.ielts);
       if (!Array.isArray(data) && data.toefl) toefl.importData(data.toefl);
       commit();
@@ -780,7 +775,6 @@
     if (!confirm(t("confirmReset"))) return;
     closePopup();
     state.universities = defaults();
-    state.filter = "All";
     commit();
     map.flyTo({ ...EUROPE_VIEW, essential: true });
     toast(t("toastReset"));

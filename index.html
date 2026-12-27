@@ -11,49 +11,36 @@
   <body>
     <div id="map"></div>
 
-    <aside id="sidebar" class="panel">
-      <header class="sidebar-header">
-        <div>
-          <h1 data-i18n="title">Economics Master's Map</h1>
-          <p class="subtitle" data-i18n="subtitle">France &amp; Germany · English-taught programmes</p>
+    <header id="navbar" class="navbar">
+      <a href="#" id="brand" class="brand"><span class="brand-dot"></span><span data-i18n="title">Economics Master's Map</span></a>
+      <nav class="nav-links">
+        <button type="button" id="ielts-btn" class="nav-link" data-i18n="ielts">IELTS</button>
+        <button type="button" id="toefl-btn" class="nav-link" data-i18n="toefl">TOEFL</button>
+        <button type="button" id="guide-btn" class="nav-link" data-i18n="guide">Guide</button>
+        <button type="button" id="practice-btn" class="nav-link practice-link" data-i18n="practice" hidden>▶ Practice</button>
+      </nav>
+      <div class="nav-right">
+        <div class="nav-search">
+          <input id="search" type="search" autocomplete="off" data-i18n-ph="searchPlaceholder" placeholder="Search universities or cities…" />
+          <ul id="search-results" class="search-results panel" hidden></ul>
         </div>
-        <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label="Language / 언어">
-            <button type="button" data-lang="en">EN</button>
-            <button type="button" data-lang="ko">한국어</button>
+        <button type="button" id="add-btn" class="btn primary small" data-i18n="addUniversity">＋ Add university</button>
+        <div class="lang-switch" role="group" aria-label="Language / 언어">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ko">한국어</button>
+        </div>
+        <div class="nav-menu">
+          <button type="button" id="menu-btn" class="icon-btn" aria-haspopup="true" aria-expanded="false" data-i18n-title="more" title="More">⋯</button>
+          <div id="menu" class="menu panel" hidden>
+            <span id="save-status" class="menu-status" data-i18n="saved">Saved in this browser</span>
+            <button type="button" id="export-btn" class="menu-item" data-i18n="export">Export</button>
+            <button type="button" id="import-btn" class="menu-item" data-i18n="import">Import</button>
+            <button type="button" id="reset-btn" class="menu-item danger" data-i18n="reset">Reset</button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden />
           </div>
-          <button id="toggle-sidebar" class="icon-btn" data-i18n-title="collapse" title="Collapse panel" aria-label="Collapse panel">‹</button>
         </div>
-      </header>
-
-      <div class="sidebar-body">
-        <div class="toolbar">
-          <button id="add-btn" class="btn primary" data-i18n="addUniversity">＋ Add university</button>
-          <button id="ielts-btn" class="btn" data-i18n="ielts">IELTS</button>
-          <button id="toefl-btn" class="btn" data-i18n="toefl">TOEFL</button>
-          <button id="guide-btn" class="btn" data-i18n="guide">Guide</button>
-          <button id="practice-btn" class="btn practice-btn" data-i18n="practice" hidden>▶ Practice</button>
-        </div>
-
-        <input id="search" type="search" data-i18n-ph="searchPlaceholder" placeholder="Search university, city, programme…" />
-
-        <div id="filters" class="chips"></div>
-
-        <ul id="uni-list"></ul>
       </div>
-
-      <footer class="sidebar-footer">
-        <span id="save-status" data-i18n="saved">Saved in this browser</span>
-        <div class="footer-actions">
-          <button id="export-btn" class="link-btn" data-i18n="export" data-i18n-title="exportTitle">Export</button>
-          <button id="import-btn" class="link-btn" data-i18n="import" data-i18n-title="importTitle">Import</button>
-          <button id="reset-btn" class="link-btn danger" data-i18n="reset" data-i18n-title="resetTitle">Reset</button>
-          <input id="import-file" type="file" accept="application/json,.json" hidden />
-        </div>
-      </footer>
-    </aside>
-
-    <button id="open-sidebar" class="panel open-sidebar" data-i18n="openSidebar" hidden>☰ Universities</button>
+    </header>
 
     <div id="mode-banner" class="mode-banner" hidden>
       <span id="mode-text"></span>
