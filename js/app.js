@@ -371,14 +371,14 @@
     closePopup();
     select(id);
 
-    const camera = { center: [u.lng, u.lat], offset: popupOffset(), essential: true };
-    if (fly) map.flyTo({ ...camera, zoom: Math.max(map.getZoom(), 5.6), speed: 1.4 });
-    else map.easeTo({ ...camera, duration: 600 });
-
-    popup = new maplibregl.Popup({ offset: 14, maxWidth: "none", className: "uni-popup", focusAfterOpen: false })
+    popup = new maplibregl.Popup({ anchor: "bottom", offset: 14, maxWidth: "none", className: "uni-popup", focusAfterOpen: false })
       .setLngLat([u.lng, u.lat])
       .setDOMContent(buildPopup(u))
       .addTo(map);
+
+    const camera = { center: [u.lng, u.lat], offset: popupOffset(popup), essential: true };
+    if (fly) map.flyTo({ ...camera, zoom: Math.max(map.getZoom(), 5.6), speed: 1.4 });
+    else map.easeTo({ ...camera, duration: 600 });
 
     const thisPopup = popup;
     popup.on("close", () => {
@@ -388,12 +388,12 @@
 
   }
 
-  // Places the selected point low on the map so the popup opens above it, fully visible.
-  function popupOffset() {
-    const desktop = window.innerWidth > 720;
-    const x = 0;
-    const y = desktop ? Math.min(230, window.innerHeight * 0.26) : Math.min(120, window.innerHeight * 0.12);
-    return [x, y];
+  // Moves the point below the map centre so the point and the popup above it are centred together.
+  function popupOffset(p) {
+    const mapH = map.getContainer().clientHeight;
+    const popupH = p.getElement().offsetHeight + 14;
+    const pointY = Math.min(mapH - 24, Math.max(popupH + 12, (mapH + popupH) / 2));
+    return [0, pointY - mapH / 2];
   }
 
   function refreshPopup(u) {

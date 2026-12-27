@@ -327,7 +327,7 @@ body.picking .maplibregl-canvas { cursor: crosshair !important; }
 .popup {
   width: 370px;
   max-width: calc(100vw - 40px);
-  max-height: min(70vh, 560px);
+  max-height: min(calc(100vh - var(--nav-h) - 60px), 560px);
   overflow-y: auto;
   font-size: 13.5px;
 }
